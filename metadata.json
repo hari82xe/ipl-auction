@@ -1,0 +1,6 @@
+{
+  "name": "IPL ARENA",
+  "description": "A frontend-only IPL player auction, squad management, ball-by-ball T20 match simulation, and tournament management platform powered by LocalStorage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

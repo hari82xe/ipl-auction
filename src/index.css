@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #08080c;
+  --color-surface: #101018;
+  --color-surface-raised: #161622;
+  --color-hairline: #232334;
+  --color-gold: #e5b94c;
+  --color-gold-soft: #b89132;
+  --color-purple-royal: #7c3aed;
+  --color-purple-deep: #4c1d95;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #08080c;
+    color: #f4f3f8;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08080c;
+}
+::-webkit-scrollbar-thumb {
+  background: #232334;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #35354f;
+}
+
+@keyframes bidFlash {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(229, 185, 76, 0.45);
+  }
+  35% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 10px rgba(229, 185, 76, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(229, 185, 76, 0);
+  }
+}
+
+@keyframes hammerDrop {
+  0% {
+    transform: rotate(-42deg) translateY(-10px);
+    opacity: 0;
+  }
+  35% {
+    transform: rotate(-38deg) translateY(0);
+    opacity: 1;
+  }
+  65% {
+    transform: rotate(10deg) translateY(6px);
+  }
+  80% {
+    transform: rotate(0deg) translateY(2px);
+  }
+  100% {
+    transform: rotate(6deg) translateY(4px);
+    opacity: 1;
+  }
+}
+
+@keyframes stampSlam {
+  0% {
+    transform: scale(2.1) rotate(-14deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.95) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes overlayFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes playerIntroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes introSpotlight {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: brightness(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-bid-flash {
+  animation: bidFlash 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-hammer-drop {
+  animation: hammerDrop 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stamp-slam {
+  animation: stampSlam 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-overlay-fade {
+  animation: overlayFade 220ms ease-out forwards;
+}
+
+.animate-player-intro {
+  animation: playerIntroReveal 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-spotlight {
+  animation: introSpotlight 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
